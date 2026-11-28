@@ -1,0 +1,7 @@
+{
+  "model_version": "xgboost_standard-v1",
+  "model_path": "artifacts/model.ubj",
+  "preprocessor_path": "artifacts/preprocessor.json",
+  "meta_path": "artifacts/model_meta.json",
+  "status": "champion"
+}
