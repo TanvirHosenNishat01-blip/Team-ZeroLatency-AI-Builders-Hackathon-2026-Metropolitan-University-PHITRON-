@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: fraudpulse
+      POSTGRES_PASSWORD: fraudpulse
+      POSTGRES_DB: fraudpulse
+    ports:
+      - "5432:5432"
+    volumes:
+      - fraudpulse-pg:/var/lib/postgresql/data
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://fraudpulse:fraudpulse@postgres:5432/fraudpulse
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: demo-only-not-a-production-secret
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      EXPLAIN_POLLER: "false"
+      AUTO_SEED: "true"
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "8000:8000"
+  worker:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://fraudpulse:fraudpulse@postgres:5432/fraudpulse
+      REDIS_URL: redis://redis:6379/0
+      EXPLAIN_POLLER: "false"
+      AUTO_SEED: "false"
+    depends_on:
+      - postgres
+      - redis
+      - backend
+    command: ["python", "-m", "app.workers.explain_worker"]
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  fraudpulse-pg:
