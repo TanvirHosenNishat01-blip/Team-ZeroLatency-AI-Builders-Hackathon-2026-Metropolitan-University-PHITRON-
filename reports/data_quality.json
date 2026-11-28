@@ -1,0 +1,341 @@
+{
+  "dataset_name": "ULB MLG Credit Card Fraud Detection",
+  "source_url": "https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv",
+  "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "schema": {
+    "rows": 284807,
+    "columns": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount",
+      "Class"
+    ],
+    "nulls": {
+      "Time": 0,
+      "V1": 0,
+      "V2": 0,
+      "V3": 0,
+      "V4": 0,
+      "V5": 0,
+      "V6": 0,
+      "V7": 0,
+      "V8": 0,
+      "V9": 0,
+      "V10": 0,
+      "V11": 0,
+      "V12": 0,
+      "V13": 0,
+      "V14": 0,
+      "V15": 0,
+      "V16": 0,
+      "V17": 0,
+      "V18": 0,
+      "V19": 0,
+      "V20": 0,
+      "V21": 0,
+      "V22": 0,
+      "V23": 0,
+      "V24": 0,
+      "V25": 0,
+      "V26": 0,
+      "V27": 0,
+      "V28": 0,
+      "Amount": 0,
+      "Class": 0
+    },
+    "null_total": 0,
+    "class_values": [
+      0,
+      1
+    ],
+    "all_numeric": true,
+    "dtypes": {
+      "Time": "float64",
+      "V1": "float64",
+      "V2": "float64",
+      "V3": "float64",
+      "V4": "float64",
+      "V5": "float64",
+      "V6": "float64",
+      "V7": "float64",
+      "V8": "float64",
+      "V9": "float64",
+      "V10": "float64",
+      "V11": "float64",
+      "V12": "float64",
+      "V13": "float64",
+      "V14": "float64",
+      "V15": "float64",
+      "V16": "float64",
+      "V17": "float64",
+      "V18": "float64",
+      "V19": "float64",
+      "V20": "float64",
+      "V21": "float64",
+      "V22": "float64",
+      "V23": "float64",
+      "V24": "float64",
+      "V25": "float64",
+      "V26": "float64",
+      "V27": "float64",
+      "V28": "float64",
+      "Amount": "float64",
+      "Class": "int64"
+    },
+    "amount_min": 0.0,
+    "amount_max": 25691.16,
+    "time_min": 0.0,
+    "time_max": 172792.0
+  },
+  "deduplication": {
+    "rows_before": 284807,
+    "exact_duplicate_rows_dropped": 1081,
+    "label_conflict_rows_dropped": 0,
+    "repeated_model_vectors_dropped": 0,
+    "rows_after": 283726,
+    "policy": "Sorted by Time. Exact duplicate rows dropped (keep earliest). Rows that share a model vector but disagree on Class are all dropped. Remaining repeated model vectors keep the earliest row only."
+  },
+  "split": {
+    "method": "chronological",
+    "fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "rationale": "The public file has a Time column in seconds. The split follows time order. It is not stratified, so prevalence can differ by period.",
+    "overlap_model_vectors": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "bounds": {
+      "train": {
+        "time_min": 0.0,
+        "time_max": 132906.0,
+        "rows": 198608,
+        "fraud": 366,
+        "legitimate": 198242,
+        "fraud_rate": 0.0018428260694433255
+      },
+      "val": {
+        "time_min": 132906.0,
+        "time_max": 151320.0,
+        "rows": 42559,
+        "fraud": 55,
+        "legitimate": 42504,
+        "fraud_rate": 0.0012923235978288964
+      },
+      "test": {
+        "time_min": 151320.0,
+        "time_max": 172792.0,
+        "rows": 42559,
+        "fraud": 52,
+        "legitimate": 42507,
+        "fraud_rate": 0.001221833219765502
+      }
+    }
+  },
+  "class_balance": {
+    "rows": 283726,
+    "fraud": 473,
+    "legitimate": 283253,
+    "fraud_rate": 0.001667101358352777
+  },
+  "eda": {
+    "amount_by_class": {
+      "legitimate": {
+        "count": 283253,
+        "mean": 88.41357475472456,
+        "median": 22.0,
+        "p95": 365.0
+      },
+      "fraud": {
+        "count": 473,
+        "mean": 123.87186046511628,
+        "median": 9.82,
+        "p95": 655.8199999999995
+      }
+    },
+    "fraud_by_hour": [
+      {
+        "hour": 0,
+        "rows": 7647,
+        "fraud": 6,
+        "fraud_rate": 0.0007846214201647705
+      },
+      {
+        "hour": 1,
+        "rows": 4208,
+        "fraud": 10,
+        "fraud_rate": 0.002376425855513308
+      },
+      {
+        "hour": 2,
+        "rows": 3308,
+        "fraud": 48,
+        "fraud_rate": 0.014510278113663845
+      },
+      {
+        "hour": 3,
+        "rows": 3487,
+        "fraud": 17,
+        "fraud_rate": 0.004875250932033267
+      },
+      {
+        "hour": 4,
+        "rows": 2204,
+        "fraud": 23,
+        "fraud_rate": 0.010435571687840291
+      },
+      {
+        "hour": 5,
+        "rows": 2988,
+        "fraud": 11,
+        "fraud_rate": 0.003681392235609103
+      },
+      {
+        "hour": 6,
+        "rows": 4082,
+        "fraud": 9,
+        "fraud_rate": 0.002204801567858893
+      },
+      {
+        "hour": 7,
+        "rows": 7233,
+        "fraud": 23,
+        "fraud_rate": 0.0031798700400940136
+      },
+      {
+        "hour": 8,
+        "rows": 10232,
+        "fraud": 9,
+        "fraud_rate": 0.0008795934323690383
+      },
+      {
+        "hour": 9,
+        "rows": 15767,
+        "fraud": 16,
+        "fraud_rate": 0.0010147777002600367
+      },
+      {
+        "hour": 10,
+        "rows": 16548,
+        "fraud": 8,
+        "fraud_rate": 0.00048344210780759005
+      },
+      {
+        "hour": 11,
+        "rows": 16781,
+        "fraud": 53,
+        "fraud_rate": 0.003158333829926703
+      },
+      {
+        "hour": 12,
+        "rows": 15378,
+        "fraud": 17,
+        "fraud_rate": 0.001105475354402393
+      },
+      {
+        "hour": 13,
+        "rows": 15323,
+        "fraud": 17,
+        "fraud_rate": 0.001109443320498597
+      },
+      {
+        "hour": 14,
+        "rows": 16520,
+        "fraud": 23,
+        "fraud_rate": 0.0013922518159806296
+      },
+      {
+        "hour": 15,
+        "rows": 16374,
+        "fraud": 26,
+        "fraud_rate": 0.001587883229510199
+      },
+      {
+        "hour": 16,
+        "rows": 16396,
+        "fraud": 22,
+        "fraud_rate": 0.001341790680653818
+      },
+      {
+        "hour": 17,
+        "rows": 16130,
+        "fraud": 28,
+        "fraud_rate": 0.001735895846249225
+      },
+      {
+        "hour": 18,
+        "rows": 16959,
+        "fraud": 28,
+        "fraud_rate": 0.001651040745326965
+      },
+      {
+        "hour": 19,
+        "rows": 15566,
+        "fraud": 19,
+        "fraud_rate": 0.0012206090196582296
+      },
+      {
+        "hour": 20,
+        "rows": 16705,
+        "fraud": 18,
+        "fraud_rate": 0.0010775217000897936
+      },
+      {
+        "hour": 21,
+        "rows": 17629,
+        "fraud": 16,
+        "fraud_rate": 0.0009075954393329173
+      },
+      {
+        "hour": 22,
+        "rows": 15378,
+        "fraud": 9,
+        "fraud_rate": 0.0005852516582130316
+      },
+      {
+        "hour": 23,
+        "rows": 10883,
+        "fraud": 17,
+        "fraud_rate": 0.0015620692823669945
+      }
+    ]
+  },
+  "leakage_controls": [
+    "Label Class is excluded from features.",
+    "No chargeback, post-authorization, or target-derived fields exist in this file.",
+    "Scaler statistics are fit later on the training split only.",
+    "Thresholds are selected later on validation scores only.",
+    "Duplicate model vectors cannot sit on both sides of a split.",
+    "No SMOTE or other synthetic minority rows are added."
+  ]
+}
